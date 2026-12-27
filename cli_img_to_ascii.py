@@ -1,8 +1,9 @@
 from PIL import Image
+from pathlib import Path
+import sys
+import argparse
 
-img = Image.open('images/brass_kettle_tea_pot.webp')
-
-def img_to_formatted_ascii(image: Image.Image, new_width=136, aspect_scale=0.4, ascii_chars=" .:-=+*#%@"):
+def img_to_formatted_ascii(image: Image.Image, new_width=100, aspect_scale=0.4, ascii_chars=" .:-=+*#%@"):
     width, height = image.size
     aspect_ratio = height / width
     new_height = int(new_width * aspect_ratio * aspect_scale)
@@ -19,9 +20,36 @@ def img_to_formatted_ascii(image: Image.Image, new_width=136, aspect_scale=0.4, 
     ]
     return '\n'.join(lines)
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Generate image as ASCII art."
+    )
+
+    parser.add_argument(
+        "image_path",
+        help="Path to the input image file."
+    )
+
+    parser.add_argument(
+        "-w", "--width",
+        type=int,
+        default=100,
+        help="Width of the ASCII output in characters (default: 100)."
+    )
+
+    return parser.parse_args()
+
 def main():
-    ascii_img = img_to_formatted_ascii(img)
-    print(ascii_img)
+    args = parse_args()
+
+    try:
+        with Image.open(args.image_path) as img:
+            ascii_image = img_to_formatted_ascii(img, new_width=args.width)
+    except FileNotFoundError:
+        print(f"Error: File '{args.image_path}' not found.", file=sys.stderr)
+        sys.exit(1)
+
+    print(ascii_image)
 
 if __name__ == "__main__":
     main()
