@@ -1,11 +1,8 @@
 from PIL import Image
 
-ASCII_CHARS = " .:-=+*#%@"
-
 img = Image.open('images/brass_kettle_tea_pot.webp')
-new_width = 136
 
-def img_to_formatted_ascii(image: Image.Image, new_width=new_width, ascii_chars=ASCII_CHARS):
+def img_to_formatted_ascii(image: Image.Image, new_width=136, ascii_chars=" .:-=+*#%@"):
     width, height = image.size
     aspect_ratio = height / width
     new_height = int(new_width * aspect_ratio * 0.4)
