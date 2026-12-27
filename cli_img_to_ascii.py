@@ -37,6 +37,12 @@ def parse_args():
         help="Width of the ASCII output in characters (default: 100)."
     )
 
+    parser.add_argument(
+        "-s", "--save",
+        action="store_true",
+        help="Save ASCII art as '.txt' file."
+    )
+
     return parser.parse_args()
 
 def main():
@@ -49,7 +55,13 @@ def main():
         print(f"Error: File '{args.image_path}' not found.", file=sys.stderr)
         sys.exit(1)
 
-    print(ascii_image)
+    if args.save:
+        filename = Path(args.image_path).stem + "_ascii.txt"
+        with open(f"saved_ascii_art/{filename}", "w") as file:
+            file.write(ascii_image)
+        print(f"File '{filename}' saved!")
+    else:
+        print(ascii_image)
 
 if __name__ == "__main__":
     main()
