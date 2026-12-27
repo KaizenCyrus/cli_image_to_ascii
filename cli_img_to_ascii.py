@@ -19,6 +19,9 @@ def img_to_formatted_ascii(image: Image.Image, new_width=136, aspect_scale=0.4, 
     ]
     return '\n'.join(lines)
 
-if __name__ == "__main__":
+def main():
     ascii_img = img_to_formatted_ascii(img)
     print(ascii_img)
+
+if __name__ == "__main__":
+    main()
