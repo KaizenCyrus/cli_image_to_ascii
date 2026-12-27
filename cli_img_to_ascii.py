@@ -19,5 +19,6 @@ def img_to_formatted_ascii(image: Image.Image, new_width=136, ascii_chars=" .:-=
     ]
     return '\n'.join(lines)
 
-ascii_image = img_to_formatted_ascii(img)
-print(ascii_image)
+if __name__ == "__main__":
+    ascii_img = img_to_formatted_ascii(img)
+    print(ascii_img)
