@@ -7,8 +7,7 @@ def img_to_ascii_art(image: Image.Image, new_width=100, aspect_scale=0.4, ascii_
     width, height = image.size
     aspect_ratio = height / width
     new_height = int(new_width * aspect_ratio * aspect_scale)
-    resized_img = image.resize((new_width, new_height))
-    grayscaled_img = resized_img.convert('L')
+    grayscaled_img = image.resize((new_width, new_height)).convert('L')
     pixels = list(grayscaled_img.get_flattened_data())
     num_chars = len(ascii_chars)
     ascii_str = ''.join(
@@ -29,14 +28,12 @@ def parse_args():
         "image_path",
         help="Path to the input image file."
     )
-
     parser.add_argument(
         "-w", "--width",
         type=int,
         default=100,
         help="Width of the ASCII output in characters (default: 100)."
     )
-
     parser.add_argument(
         "-s", "--save",
         action="store_true",
