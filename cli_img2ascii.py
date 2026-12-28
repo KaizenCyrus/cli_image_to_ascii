@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import argparse
 
-def img_to_formatted_ascii(image: Image.Image, new_width=100, aspect_scale=0.4, ascii_chars=" .:-=+*#%@"):
+def img_to_ascii_art(image: Image.Image, new_width=100, aspect_scale=0.4, ascii_chars=" .:-=+*#%@"):
     width, height = image.size
     aspect_ratio = height / width
     new_height = int(new_width * aspect_ratio * aspect_scale)
@@ -50,7 +50,7 @@ def main():
 
     try:
         with Image.open(args.image_path) as img:
-            ascii_image = img_to_formatted_ascii(img, new_width=args.width)
+            ascii_image = img_to_ascii_art(img, new_width=args.width)
     except FileNotFoundError:
         print(f"Error: File '{args.image_path}' not found.", file=sys.stderr)
         sys.exit(1)
