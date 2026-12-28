@@ -2,6 +2,8 @@ from PIL import Image
 from pathlib import Path
 import sys
 import argparse
+import tkinter as tk
+from tkinter import filedialog
 
 def img_to_ascii_art(image: Image.Image, new_width=100, aspect_scale=0.4, ascii_chars=" .:-=+*#%@"):
     width, height = image.size
@@ -24,9 +26,16 @@ def parse_args():
         description="Generate image as ASCII art."
     )
 
-    parser.add_argument(
+    input_group = parser.add_mutually_exclusive_group(required=True)
+    input_group.add_argument(
         "image_path",
+        nargs="?",
         help="Path to the input image file."
+    )
+    input_group.add_argument(
+        "-b", "--browse",
+        action="store_true",
+        help="Open a file dialog to select an image file."
     )
     parser.add_argument(
         "-w", "--width",
@@ -42,18 +51,33 @@ def parse_args():
 
     return parser.parse_args()
 
+def select_img_file():
+    root = tk.Tk()
+    root.withdraw()
+    root.attributes("-topmost", True)
+
+    selected_path = filedialog.askopenfilename(
+        title="Select an image file",
+        filetypes=[
+            ("Image files", "*.jpg *.jpeg *.webp *.png")
+        ]
+    )
+    root.destroy()
+    return selected_path
+
 def main():
     args = parse_args()
 
     try:
-        with Image.open(args.image_path) as img:
+        img_path = select_img_file() if args.browse else args.image_path
+        with Image.open(img_path) as img:
             ascii_image = img_to_ascii_art(img, new_width=args.width)
     except FileNotFoundError:
-        print(f"Error: File '{args.image_path}' not found.", file=sys.stderr)
+        print(f"Error: File '{img_path}' not found.", file=sys.stderr)
         sys.exit(1)
 
     if args.save:
-        filename = Path(args.image_path).stem + "_ascii.txt"
+        filename = Path(img_path).stem + "_ascii.txt"
         with open(f"saved_ascii_art/{filename}", "w") as file:
             file.write(ascii_image)
         print(f"File '{filename}' saved!")
