@@ -71,7 +71,7 @@ def main():
     try:
         img_path = select_img_file() if args.browse else args.image_path
         with Image.open(img_path) as img:
-            ascii_image = img_to_ascii_art(img, new_width=args.width)
+            ascii_img = img_to_ascii_art(img, new_width=args.width)
     except FileNotFoundError:
         print(f"Error: File '{img_path}' not found.", file=sys.stderr)
         sys.exit(1)
@@ -79,10 +79,10 @@ def main():
     if args.save:
         filename = Path(img_path).stem + "_ascii.txt"
         with open(f"saved_ascii_art/{filename}", "w") as file:
-            file.write(ascii_image)
+            file.write(ascii_img)
         print(f"File '{filename}' saved!")
     else:
-        print(ascii_image)
+        print(ascii_img)
 
 if __name__ == "__main__":
     main()
